@@ -4,9 +4,19 @@ title: Changelog
 ---
 # Changelog
 
-## 2027.0.0 - 2026-11-15
-- Upgraded FFmpeg to 9.0 (Windows x64 and ARM64, Linux, macOS)
+## 2027.0.0 - 2026-12-04
+- Upgraded FFmpeg to 9.0 (Windows x64 and ARM64, macOS)
 - Interlaced video: The field order (top or bottom field first) is now written to the encoded file. Frames are marked progressive when a deinterlace filter is used
+- Colors: The color range, matrix, primaries and transfer now follow the filter chain, so the scale, zscale, setparams and colorspace filters write the correct color tags to the file
+- Colors: RGB sources are converted to YUV with BT.709 (BT.2020 for BT.2020 primaries) in limited range instead of BT.601
+- Colors: Matrices that FFmpeg's scaler can't convert to are still written to the file as selected in the input node
+- Audio: The sample rate and channel layout are converted automatically to ones the encoder supports (e.g. Opus at 96 kHz or E-AC-3 with 7.1)
+- Fixed PCM and other audio encoders that don't use a fixed frame size
+- Fixed the order of the streams in the output file, which could change from export to export. This also fixes some MXF exports
+- Codec tags: Added an "Automatic" entry. The tag selected in the scene is used first, then the encoder's tag, then the container's default
+- The output file now contains the stream parameters the encoder sets when it starts
+- AAC: Removed the Main and LTP profiles, which FFmpeg's built-in AAC encoder doesn't support. Existing scenes switch to AAC-LC
+- FFV1: The "Slices" option is hidden for level 1, which supports only one slice
 - Fixed lost frames at the end of an export (encoders are now flushed correctly)
 - Fixed post-processing commands with spaces or special characters in paths
 - Fixed chapter parsing and 24-bit audio
@@ -18,13 +28,16 @@ title: Changelog
 - After Effects: Fixed audio-only exports, several exports running at the same time, exact NTSC frame rates, pixel aspect ratio, straight/premultiplied alpha, the file extension and Unicode paths
 - After Effects: Fixed scene identity and chapters, plus a problem with After Effects' idle callback
 - After Effects: More detailed logging in the After Effects log
+- Adobe Audition: Added an audio export plugin (Windows x64, optional in the installer). Video from Audition is exported through Adobe Media Encoder and the Premiere Pro plugin
 - DaVinci Resolve: Fixed scene identity and chapters
 - VEGAS Pro: Fixed the audio length, the scene selection and memory leaks. Voukoder Pro now loads only when it's first used
+- VEGAS Pro 23 / 2026 / 2027: Updated all GUIDs
+- Windows on ARM: Fixed a crash of DaVinci Resolve and VEGAS Pro while loading Voukoder Pro
 - Designer: Asks to save unsaved changes before closing, fixed "Save As" and added support for Unicode paths
 - Designer: Scene names are no longer passed through a shell when starting the Designer (security fix)
+- Designer: The Scene Test generates "HD Bars and Tone" like Premiere Pro: HD color bars, a 1 kHz test tone at -12 dBFS and a white frame counter
 - Transkoder: Audio and video stay in sync, including variable frame rate sources and joined TS files. Fixed output planning and format conversion
 - macOS: Voukoder Pro uses Homebrew FFmpeg and the installer warns if it's missing. macOS 15 or newer is required
-- VEGAS Pro 23 / 2026 / 2027: Updated all GUIDs
 
 ## 2026.2.8 - 2026-11-13
 - After Effects: Added support for 16 bpc color depth ("Trillions of Colors" and "Trillions of Colors+")
