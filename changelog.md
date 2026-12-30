@@ -7,6 +7,7 @@ title: Changelog
 ## 2027.0.1 - 2026-12-30
 - Premiere Pro / Media Encoder: Added the input color format "RGB + Alpha" (8 or 16 bit, straight alpha) for exports with transparency, e.g. Hap Alpha, Hap R or ProRes 4444
 - When an export from a host application fails, a window with the Voukoder Pro log opens and highlights the error. It can be turned off in the Designer preferences (Logging)
+- Update feature title to "Adobe Premiere Pro / Media Encoder"
 
 ## 2027.0.0 - 2026-12-04
 - Upgraded FFmpeg to 9.0 (Windows x64 and ARM64, macOS)
